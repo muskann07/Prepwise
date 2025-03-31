@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { FormType } from "../../types";
+import { FormType } from "../../types/global";
 
 export const authFormSchema = (type: FormType) => {
   return z.object({

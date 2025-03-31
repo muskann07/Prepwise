@@ -1,0 +1,32 @@
+declare global {
+  type FormType = "sign-in" | "sign-up";
+
+  type Interview = {
+    id: string;
+    userId: string;
+    role: string;
+    type: string;
+    techstack: string[];
+    level: string;
+    questions: string[];
+    finalized: boolean;
+    createdAt: string;
+  };
+
+  interface Feedback {
+    id: string;
+    interviewId: string;
+    totalScore: number;
+    categoryScores: Array<{
+      name: string;
+      score: number;
+      comment: string;
+    }>;
+    strengths: string[];
+    areasForImprovement: string[];
+    finalAssessment: string;
+    createdAt: string;
+  }
+}
+
+export {};

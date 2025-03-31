@@ -6,7 +6,7 @@ import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/button";
 import { Form } from "@/components/ui/form";
 import Image from "next/image";
-import { FormType } from "../../types";
+import { FormType } from "../../types/global";
 import Link from "next/link";
 import { toast } from "sonner";
 import FormField from "./FormField";
