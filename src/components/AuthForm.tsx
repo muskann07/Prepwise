@@ -75,7 +75,7 @@ export default function AuthForm({ type }: { type: FormType }) {
                   placeholder="Enter your name "
                 />
                 <div className="error-msg">
-                  {form.formState.errors.name?.message}
+                  {form.formState.errors?.name?.message}
                 </div>
               </>
             )}
