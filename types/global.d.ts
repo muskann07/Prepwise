@@ -50,13 +50,19 @@ declare global {
     uid: string;
     name: string;
     email: string;
-    password: string;
+    password?: string;
   }
 
   interface User {
     name: string;
     email: string;
     id: string;
+  }
+
+  interface AgentComponentProps {
+    userName: string;
+    userId: string;
+    type: string;
   }
 }
 

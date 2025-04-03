@@ -41,14 +41,13 @@ export default function AuthForm({ type }: { type: FormType }) {
         const userCredentials = await createUserWithEmailAndPassword(
           auth,
           email,
-          password
+          password as string
         );
 
         const result = await signUp({
           uid: userCredentials.user.uid,
           name: name!,
-          email,
-          password,
+          email
         });
 
         if (!result?.success) {
@@ -66,7 +65,7 @@ export default function AuthForm({ type }: { type: FormType }) {
         const userCredentials = await signInWithEmailAndPassword(
           auth,
           email,
-          password
+          password as string
         );
 
         const idToken = await userCredentials.user.getIdToken();

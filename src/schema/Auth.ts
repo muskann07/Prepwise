@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { FormType } from "../../types/global";
 
 export const authFormSchema = (type: FormType) => {
   return z.object({
@@ -19,6 +18,6 @@ export const authFormSchema = (type: FormType) => {
       .regex(
         /[^a-zA-Z0-9]/,
         "Password must contain at least one special character"
-      ),
+      ).optional(),
   });
 };
