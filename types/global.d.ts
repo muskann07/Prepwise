@@ -41,6 +41,17 @@ declare global {
     techStack: string[];
   }
 
+  interface SigninParams {
+    email: string;
+    idToken: string;
+  }
+
+  interface SignupParams {
+    uid: string;
+    name: string;
+    email: string;
+    password: string;
+  }
 }
 
 export {};
