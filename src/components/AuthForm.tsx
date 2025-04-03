@@ -76,8 +76,8 @@ export default function AuthForm({ type }: { type: FormType }) {
           return;
         }
 
-        await signIn(email, idToken);
-        toast.success(`Welcome ${values?.name}`);
+        await signIn({ email, idToken });
+        toast.success(`Welcome back user`);
         // console.log("Sign Up", values);
         router.push("/");
       }
