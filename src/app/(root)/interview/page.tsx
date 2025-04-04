@@ -1,11 +1,14 @@
 import AgentComponent from "@/components/Agent";
+import { getCurrentUser } from "@/lib/actions/auth.action";
 import React from "react";
 
-function InterviewPage() {
+async function InterviewPage() {
+  const user = await getCurrentUser();
+
   return (
     <>
       <h3>Interview Generation</h3>
-      <AgentComponent userName="You" userId="user1" type="generate" />
+      <AgentComponent userName={user?.name} userId={user?.id} type="generate" />
     </>
   );
 }

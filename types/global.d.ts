@@ -54,15 +54,20 @@ declare global {
   }
 
   interface User {
-    name: string;
-    email: string;
-    id: string;
+    name: string | undefined;
+    email: string | undefined;
+    id: string | undefined;
   }
 
   interface AgentComponentProps {
-    userName: string;
-    userId: string;
-    type: string;
+    userName: string | undefined;
+    userId: string | undefined;
+    type: string | undefined;
+  }
+
+  interface SavedMesasge {
+    role: "user" | "system" | "assistant";
+    content: string
   }
 }
 
