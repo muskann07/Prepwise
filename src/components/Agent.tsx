@@ -62,7 +62,7 @@ function AgentComponent({ userName, userId, type }: AgentComponentProps) {
   const handleCall = async () => {
     setCallStatus(CALLSTATUS.ACTIVE);
 
-    // when using use client, use NEXT_PUBLIC for the env variables you want to access
+    // when using use client, use NEXT_PUBLIC..... for the env variables you want to access
     // console.log('Environment variable',process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID)
 
     await vapi.start(process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID, {

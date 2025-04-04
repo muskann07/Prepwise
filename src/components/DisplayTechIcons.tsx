@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 async function DisplayTechIcons({ techStack }: TechIconProps) {
   const techIcons = await getTechLogos(techStack);
-  console.log(techIcons);
+  // console.log(techIcons);
 
   return (
     <div className="flex flex-row">
