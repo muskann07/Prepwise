@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { vapi } from "@/lib/vapi.sdk";
 import { interviewer } from "../../constants";
+import { createFeedback } from "@/lib/actions/general.actions";
 
 enum CALLSTATUS {
   INACTIVE = "INACTIVE",
@@ -62,15 +63,19 @@ function AgentComponent({
     };
   }, []);
 
-  const handleGenerateFeedback = async function (message: SavedMesasge[]) {
+  const handleGenerateFeedback = async function (messages: SavedMesasge[]) {
     console.log("generate feedback here");
 
-    const { success, id } = { success: true, id: "feedback-id" };
+    const { success, feedbackId: id } = await createFeedback({
+      interviewId,
+      userId,
+      transcript: messages,
+    });
 
     if (success && id) {
       router.push(`/interview/${interviewId}/feedback`);
     } else {
-      console.log("Error in saving ffedback");
+      console.log("Error in saving feedback");
       router.push("/");
     }
   };

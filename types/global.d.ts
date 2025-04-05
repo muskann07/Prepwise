@@ -60,8 +60,8 @@ declare global {
   }
 
   interface AgentComponentProps {
-    userName: string | undefined;
-    userId?: string | undefined;
+    userName: string ;
+    userId?: string ;
     interviewId?: string;
     type: "generate" | "interview";
     feedbackId?: string;
@@ -84,8 +84,8 @@ declare global {
   }
 
   interface CreateFeedbackParams {
-    interviewId: string;
-    userId: string;
+    interviewId?: string;
+    userId?: string;
     transcript: { role: string; content: string }[];
     feedbackId?: string;
   }
@@ -103,6 +103,8 @@ declare global {
     techstack: string[];
     amount: number;
   }
+
+
 }
 
 export {};

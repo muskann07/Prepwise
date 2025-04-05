@@ -34,7 +34,7 @@ export default async function Page({ params }: RouteParams) {
         </p>
       </div>
       <AgentComponent
-        userName={user?.name}
+        userName={user?.name || ""}
         userId={user?.id}
         interviewId={id}
         type="interview"
