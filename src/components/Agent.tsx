@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { vapi } from "@/lib/vapi.sdk";
+import { interviewer } from "../../constants";
 
 enum CALLSTATUS {
   INACTIVE = "INACTIVE",
@@ -13,7 +14,13 @@ enum CALLSTATUS {
   FINISHED = "FINISHED",
 }
 
-function AgentComponent({ userName, userId, type }: AgentComponentProps) {
+function AgentComponent({
+  userName,
+  userId,
+  type,
+  interviewId,
+  questions,
+}: AgentComponentProps) {
   const router = useRouter();
 
   const [isSpeaking, setIsSpeaking] = useState(false);
@@ -55,8 +62,27 @@ function AgentComponent({ userName, userId, type }: AgentComponentProps) {
     };
   }, []);
 
+  const handleGenerateFeedback = async function (message: SavedMesasge[]) {
+    console.log("generate feedback here");
+
+    const { success, id } = { success: true, id: "feedback-id" };
+
+    if (success && id) {
+      router.push(`/interview/${interviewId}/feedback`);
+    } else {
+      console.log("Error in saving ffedback");
+      router.push("/");
+    }
+  };
+
   useEffect(() => {
-    if (callStatus === CALLSTATUS.FINISHED) router.push("/");
+    if (callStatus === CALLSTATUS.FINISHED) {
+      if (type === "generate") {
+        router.push("/");
+      } else {
+        handleGenerateFeedback(messages);
+      }
+    }
   }, [messages, callStatus, TypeError, userId]);
 
   const handleCall = async () => {
@@ -65,12 +91,27 @@ function AgentComponent({ userName, userId, type }: AgentComponentProps) {
     // when using use client, use NEXT_PUBLIC..... for the env variables you want to access
     // console.log('Environment variable',process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID)
 
-    await vapi.start(process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID, {
-      variableValues: {
-        username: userName,
-        userid: userId,
-      },
-    });
+    if (type === "generate") {
+      //created from vapi dashboard
+      await vapi.start(process.env.NEXT_PUBLIC_VAPI_WORKFLOW_ID, {
+        variableValues: {
+          username: userName,
+          userid: userId,
+        },
+      });
+    } else if (type === "interview") {
+      let formattedQuestions = "";
+
+      if (questions) {
+        formattedQuestions = questions.map((ques) => `-${ques}`).join("\n");
+      }
+      //created from code
+      await vapi.start(interviewer, {
+        variableValues: {
+          questions: formattedQuestions,
+        },
+      });
+    }
   };
 
   const handleDisconnect = async () => {
@@ -146,7 +187,9 @@ function AgentComponent({ userName, userId, type }: AgentComponentProps) {
             <span>{isCallInactiveOrFinished ? "CALL" : "...."}</span>
           </button>
         ) : (
-          <button className="btn-disconnect" onClick={handleDisconnect}>Endcall</button>
+          <button className="btn-disconnect" onClick={handleDisconnect}>
+            Endcall
+          </button>
         )}
       </div>
     </>

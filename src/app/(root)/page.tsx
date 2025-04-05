@@ -3,23 +3,24 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import InterviewCard from "@/components/InterviewCard";
+import { getCurrentUser } from "@/lib/actions/auth.action";
 import {
-  getCurrentUser,
   getInterviewByUserId,
   getLatestInterviews,
-} from "@/lib/actions/auth.action";
+} from "@/lib/actions/general.actions";
 
 async function HomePage() {
   const user = await getCurrentUser();
+  if(!user) return;
 
   const [userInterviews, latestInterviews] = await Promise.all([
-    await getInterviewByUserId(user?.id!),
-    await getLatestInterviews({ userId: user?.id }),
+    await getInterviewByUserId(user?.id as string),
+    await getLatestInterviews({ userId: user?.id as string }),
   ]);
 
   const hasPastInterviews = userInterviews?.length > 0;
 
-  const hasUpcommingInterviews = latestInterviews?.length >0; 
+  const hasUpcommingInterviews = latestInterviews?.length > 0;
 
   return (
     <>
@@ -50,7 +51,7 @@ async function HomePage() {
         <h2>Your Interviews</h2>
         <div className="interviews-section">
           {hasPastInterviews ? (
-            userInterviews?.map((interview) => (
+            userInterviews?.map((interview) => (            
               <InterviewCard {...interview} key={interview.id} />
             ))
           ) : (

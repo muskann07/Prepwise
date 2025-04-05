@@ -29,7 +29,7 @@ declare global {
   }
 
   interface InterviewCardProps {
-    interviewId?: string;
+    id?: string;
     userId?: string;
     role: string;
     type: string;
@@ -61,13 +61,47 @@ declare global {
 
   interface AgentComponentProps {
     userName: string | undefined;
-    userId: string | undefined;
-    type: string | undefined;
+    userId?: string | undefined;
+    interviewId?: string;
+    type: "generate" | "interview";
+    feedbackId?: string;
+    questions?: string[];
   }
 
   interface SavedMesasge {
     role: "user" | "system" | "assistant";
-    content: string
+    content: string;
+  }
+
+  interface GetLatestInterviewParams {
+    userId: string;
+    limit?: number;
+  }
+
+  interface GetFeedbackByInterviewIdParams {
+    interviewId: string;
+    userId: string;
+  }
+
+  interface CreateFeedbackParams {
+    interviewId: string;
+    userId: string;
+    transcript: { role: string; content: string }[];
+    feedbackId?: string;
+  }
+
+  interface RouteParams {
+    params: Promise<Record<string, string>>;
+    searchParams: Promise<Record<string, string>>;
+  }
+
+  interface InterviewFormParams {
+    interviewId: string;
+    role: string;
+    level: string;
+    type: string;
+    techstack: string[];
+    amount: number;
   }
 }
 
