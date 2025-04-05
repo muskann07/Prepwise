@@ -60,7 +60,7 @@ declare global {
   }
 
   interface AgentComponentProps {
-    userName: string ;
+    userName?: string ;
     userId?: string ;
     interviewId?: string;
     type: "generate" | "interview";

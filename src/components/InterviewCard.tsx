@@ -1,3 +1,4 @@
+
 import React from "react";
 import dayjs from "dayjs";
 import Image from "next/image";
@@ -5,16 +6,20 @@ import { getRandomInterviewCover } from "../../public/utils";
 import { Button } from "./ui/button";
 import Link from "next/link";
 import DisplayTechIcons from "./DisplayTechIcons";
+import { getFeedbackByInterviewId } from "@/lib/actions/general.actions";
 
-function InterviewCard({
+async function InterviewCard({
   id,
-  // userId,
+  userId,
   type,
   techstack,
   role,
   createdAt,
 }: InterviewCardProps) {
-  const feedback = null as Feedback | null;
+  const feedback =
+    userId && id
+      ? await getFeedbackByInterviewId({ interviewId: id, userId })
+      : null;
 
   const normalizedType = /mix/gi.test(type) ? "Mixed" : type;
 
@@ -58,14 +63,11 @@ function InterviewCard({
           </p>
         </div>
         <div className="flex flex-row justify-between">
-         
-          <DisplayTechIcons techStack={techstack}/>
+          <DisplayTechIcons techStack={techstack} />
           <Button className="btn-primary">
             <Link
               href={
-                feedback
-                  ? `/interview//${id}/feedback`
-                  : `/interview/${id}`
+                feedback ? `/interview//${id}/feedback` : `/interview/${id}`
               }
             >
               {feedback ? "Check feedback" : "View Interview"}

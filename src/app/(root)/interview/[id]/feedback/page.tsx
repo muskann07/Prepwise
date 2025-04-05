@@ -18,7 +18,8 @@ async function Page({ params }: RouteParams) {
     userId: user?.id,
   });
 
-  
+
+  // design the page yourself
 
   return <div>This is the feedback page</div>;
 }
