@@ -17,55 +17,64 @@ interface DownloadFeedbackButtonProps {
 const DownloadFeedbackButton: React.FC<DownloadFeedbackButtonProps> = ({ interviewId, feedbackData }) => {
   const downloadFeedbackAsPDF = () => {
     const doc = new jsPDF();
-
-    // Add interview date
+    const margin = 14;
+    const lineHeight = 8;
+    const pageHeight = doc.internal.pageSize.height;
+    const maxLineWidth = doc.internal.pageSize.width - margin * 2;
+  
+    let y = 20;
+  
+    const checkAddPage = (lineCount = 1) => {
+      if (y + lineHeight * lineCount > pageHeight - margin) {
+        doc.addPage();
+        y = margin;
+      }
+    };
+  
+    // Helper to write wrapped text with auto-pagination
+    const writeText = (text: string) => {
+      const lines = doc.splitTextToSize(text, maxLineWidth);
+      checkAddPage(lines.length);
+      doc.text(lines, margin, y);
+      y += lines.length * lineHeight;
+    };
+  
+    // Title
     doc.setFontSize(18);
-    doc.text("Interview Feedback", 14, 20);
+    writeText("Interview Feedback");
+  
     doc.setFontSize(12);
-    doc.text(`Interview Date: ${new Date(feedbackData?.createdAt).toLocaleDateString()}`, 14, 30);
-
-    // Add strengths
+    writeText(`Interview Date: ${new Date(feedbackData?.createdAt as string).toLocaleDateString()}`);
+  
+    // Strengths
     doc.setFontSize(14);
-    doc.text("✅ Your Strengths:", 14, 40);
-    feedbackData?.strengths.forEach((str, index) => {
-      const sanitizedStrength = sanitizeText(str);
-      doc.text(`- ${sanitizedStrength}`, 14, 50 + index * 10);
+    writeText("Your Strengths:");
+    feedbackData?.strengths.forEach(str => writeText(`- ${sanitizeText(str)}`));
+  
+    // Areas for Improvement
+    writeText(" Areas for Improvement:");
+    feedbackData?.areasForImprovement.forEach(area => writeText(`- ${sanitizeText(area)}`));
+  
+    // Category Scores
+    writeText("Category Scores:");
+    feedbackData?.categoryScores.forEach(category => {
+      writeText(`${sanitizeText(category.name)}: ${category.score}`);
+      writeText(`Comment: ${sanitizeText(category.comment)}`);
     });
-
-    // Add areas for improvement
-    doc.setFontSize(14);
-    doc.text("⚠️ Areas for Improvement:", 14, 60 + feedbackData?.strengths.length * 10);
-    feedbackData?.areasForImprovement.forEach((area, index) => {
-      const sanitizedArea = sanitizeText(area);
-      doc.text(`- ${sanitizedArea}`, 14, 70 + (feedbackData?.strengths.length + index) * 10);
-    });
-
-    // Add category scores
-    let yPosition = 80 + (feedbackData?.strengths.length + feedbackData?.areasForImprovement.length) * 10;
-    doc.setFontSize(14);
-    doc.text("📊 Category Scores:", 14, yPosition);
-    feedbackData?.categoryScores.forEach((category, index) => {
-      const sanitizedCategoryName = sanitizeText(category.name);
-      const sanitizedCategoryComment = sanitizeText(category.comment);
-      doc.text(`${sanitizedCategoryName}: ${category.score}`, 14, yPosition + 10 + index * 10);
-      doc.text(`Comment: ${sanitizedCategoryComment}`, 14, yPosition + 15 + index * 10);
-      yPosition += 20;
-    });
-
-    // Add final assessment
-    doc.setFontSize(14);
-    doc.text("📝 Final Assessment:", 14, yPosition + 10);
-    const sanitizedFinalAssessment = sanitizeText(feedbackData?.finalAssessment || "");
-    doc.text(sanitizedFinalAssessment, 14, yPosition + 20);
-
-    // Add total score
-    doc.setFontSize(14);
-    doc.text("🏁 Total Score:", 14, yPosition + 40);
-    doc.text(feedbackData?.totalScore.toString(), 14, yPosition + 50);
-
+  
+    // Final Assessment
+    writeText("Final Assessment:");
+    writeText(sanitizeText(feedbackData?.finalAssessment || ""));
+  
+    // Total Score
+    writeText("Total Score:");
+    writeText(feedbackData?.totalScore?.toString() || "N/A");
+  
     // Save PDF
     doc.save(`feedback-${interviewId}.pdf`);
   };
+  
+  
 
   return (
     <Button onClick={downloadFeedbackAsPDF} className="bg-blue-600 hover:bg-blue-700 text-white">

@@ -24,13 +24,13 @@ async function HomePage() {
   return (
     <>
       {/* top section */}
-      <section className="card-cta">
+      <section className="card-cta text-white">
         <div className="flex flex-col gap-6 max-w-md">
           <h2>Prepare for an interview with AI</h2>
           <p className="text-lg">
             Practise at your will and get real-time feedback
           </p>
-          <Button asChild className="btn-primary max-sm:w-full">
+          <Button asChild className="btn-primary max-sm:w-full ">
             <Link href="/interview">
               Start an interview
             </Link>
@@ -54,7 +54,7 @@ async function HomePage() {
               <InterviewCard {...interview} key={interview.id} />
             ))
           ) : (
-            <p>You haven&apos;t taken any interviews yet.</p>
+            <p className="text-white text-2xl">You haven&apos;t taken any interviews yet.</p>
           )}
         </div>
       </section>
@@ -68,7 +68,7 @@ async function HomePage() {
               <InterviewCard {...interview} key={interview.id} />
             ))
           ) : (
-            <p> There are no new interviews.</p>
+            <p className="text-white text-2xl"> There are no new interviews.</p>
           )}
         </div>
       </section>

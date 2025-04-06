@@ -34,11 +34,20 @@ const AgentComponent = ({
 
     const onCallEnd = () => setCallStatus(CALLSTATUS.FINISHED);
 
-    const onMessage = (message:Message) => {
+    const onMessage = (message: Message) => {
       if (message.type === "transcript" && message.transcriptType === "final") {
         const newMessage = { role: message.role, content: message.transcript };
         setMessages((prev) => [...prev, newMessage]);
-      }
+
+        // ✅ Auto-end logic: If assistant says farewell
+        if (
+          message.role === "assistant" &&
+          message.transcript.includes("#end-interview")
+        ) {
+          vapi.stop();
+          setCallStatus(CALLSTATUS.FINISHED);
+        }
+      }        
     };
 
     const onSpeechStart = () => setIsSpeaking(true);
@@ -120,7 +129,8 @@ const AgentComponent = ({
           userid: userId,
         },
       });
-    }{
+    }
+    {
       let formattedQuestions = "";
 
       if (questions) {
@@ -199,7 +209,7 @@ const AgentComponent = ({
                 callStatus !== "CONNECTING" && "hidden"
               )}
             />
-             <span className="relative">
+            <span className="relative">
               {callStatus === "INACTIVE" || callStatus === "FINISHED"
                 ? "Call"
                 : ". . ."}

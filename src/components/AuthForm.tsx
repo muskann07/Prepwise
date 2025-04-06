@@ -89,7 +89,7 @@ export default function AuthForm({ type }: { type: FormType }) {
   const isSignIn = type === "sign-in";
 
   return (
-    <div className="card-border lg:min-w-[566px]">
+    <div className="card-border lg:min-w-[566px] text-white">
       <div className="flex flex-col gap-6 card py-14 px-10">
         {/* image and logo */}
         <div className="flex flex-row gap-2 justify-center">

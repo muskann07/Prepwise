@@ -189,12 +189,13 @@ End the conversation on a polite and positive note.
 
 - Be sure to be professional and polite.
 - Keep all your responses short and simple. Use official language, but be kind and welcoming.
-- This is a voice conversation, so keep your responses short, like in a real conversation. Don't ramble for too long.`,
+- This is a voice conversation, so keep your responses short, like in a real conversation. Don't ramble for too long.
+...End the conversation on a polite and positive note. 
+Say something like: "Thank you for your time. We’ll be in touch soon. #end-interview"`,
       },
     ],
   },
 };
-
 
 export const feedbackSchema = z.object({
   totalScore: z.number(),

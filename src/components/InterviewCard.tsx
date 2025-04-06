@@ -27,7 +27,7 @@ const InterviewCard = async function ({
   ).format("MMM D, YYYY");
 
   return (
-    <div className="card-border w-[360px] max-sm:w-full min-h-96">
+    <div className="card-border w-[360px] max-sm:w-full min-h-96 text-white">
       <div className="card-interview">
         <div>
           <div className="absolute top-0 right-0 w-fit px-4 py-2 rounded-bl-lg bg-light-600">
@@ -63,7 +63,12 @@ const InterviewCard = async function ({
         </div>
         <div className="flex flex-row justify-between">
           <DisplayTechIcons techStack={techstack} />
-          <Button className="btn-primary">
+          <Button
+            className={` text-white ${
+              feedback ? "bg-green-500" : "bg-blue-500"
+            }`}
+            asChild
+          >
             <Link
               href={
                 feedback ? `/interview//${id}/feedback` : `/interview/${id}`
