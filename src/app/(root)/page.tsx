@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
-import React from "react";
 import InterviewCard from "@/components/InterviewCard";
 import { getCurrentUser } from "@/lib/actions/auth.action";
 import {
@@ -32,7 +31,7 @@ async function HomePage() {
             Practise at your will and get real-time feedback
           </p>
           <Button asChild className="btn-primary max-sm:w-full">
-            <Link href="/interview" className="">
+            <Link href="/interview">
               Start an interview
             </Link>
           </Button>

@@ -1,4 +1,3 @@
-
 import React from "react";
 import dayjs from "dayjs";
 import Image from "next/image";
@@ -8,7 +7,7 @@ import Link from "next/link";
 import DisplayTechIcons from "./DisplayTechIcons";
 import { getFeedbackByInterviewId } from "@/lib/actions/general.actions";
 
-async function InterviewCard({
+const InterviewCard = async function ({
   id,
   userId,
   type,
@@ -77,6 +76,6 @@ async function InterviewCard({
       </div>
     </div>
   );
-}
+};
 
 export default InterviewCard;

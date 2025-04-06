@@ -6,7 +6,6 @@ import { useRouter } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { vapi } from "@/lib/vapi.sdk";
 import { interviewer } from "../../constants";
-import { createFeedback } from "@/lib/actions/general.actions";
 
 enum CALLSTATUS {
   INACTIVE = "INACTIVE",
@@ -15,25 +14,27 @@ enum CALLSTATUS {
   FINISHED = "FINISHED",
 }
 
-function AgentComponent({
+const AgentComponent = ({
   userName,
   userId,
   type,
   interviewId,
+  feedbackId,
   questions,
-}: AgentComponentProps) {
+}: AgentComponentProps) => {
   const router = useRouter();
 
   const [isSpeaking, setIsSpeaking] = useState(false);
   const [callStatus, setCallStatus] = useState<CALLSTATUS>(CALLSTATUS.INACTIVE);
-  const [messages, setMessages] = useState<SavedMesasge[]>([]);
+  const [messages, setMessages] = useState<SavedMessage[]>([]);
+  const [lastMessage, setLastMessage] = useState<string>("");
 
   useEffect(() => {
     const onCallStart = () => setCallStatus(CALLSTATUS.ACTIVE);
 
     const onCallEnd = () => setCallStatus(CALLSTATUS.FINISHED);
 
-    const onMessage = (message: Message) => {
+    const onMessage = (message:Message) => {
       if (message.type === "transcript" && message.transcriptType === "final") {
         const newMessage = { role: message.role, content: message.transcript };
         setMessages((prev) => [...prev, newMessage]);
@@ -63,24 +64,39 @@ function AgentComponent({
     };
   }, []);
 
-  const handleGenerateFeedback = async function (messages: SavedMesasge[]) {
-    console.log("generate feedback here");
-
-    const { success, feedbackId: id } = await createFeedback({
-      interviewId,
-      userId,
-      transcript: messages,
-    });
-
-    if (success && id) {
-      router.push(`/interview/${interviewId}/feedback`);
-    } else {
-      console.log("Error in saving feedback");
-      router.push("/");
-    }
-  };
-
   useEffect(() => {
+    if (messages.length > 0) {
+      setLastMessage(messages[messages.length - 1].content);
+    }
+    const handleGenerateFeedback = async (messages: SavedMessage[]) => {
+      try {
+        const res = await fetch("/api/generate-feedback", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            interviewId,
+            userId,
+            transcript: messages,
+            feedbackId,
+          }),
+        });
+
+        const data = await res.json();
+
+        if (data.success && data.feedbackId) {
+          router.push(`/interview/${interviewId}/feedback`);
+        } else {
+          console.log("Feedback generation failed");
+          router.push("/");
+        }
+      } catch (err) {
+        console.error("Client error generating feedback:", err);
+        router.push("/");
+      }
+    };
+
     if (callStatus === CALLSTATUS.FINISHED) {
       if (type === "generate") {
         router.push("/");
@@ -104,7 +120,7 @@ function AgentComponent({
           userid: userId,
         },
       });
-    } else if (type === "interview") {
+    }{
       let formattedQuestions = "";
 
       if (questions) {
@@ -123,12 +139,6 @@ function AgentComponent({
     setCallStatus(CALLSTATUS.FINISHED);
     vapi.stop();
   };
-
-  const latestMessage = messages[messages.length - 1]?.content;
-
-  const isCallInactiveOrFinished =
-    callStatus === CALLSTATUS.INACTIVE || CALLSTATUS.FINISHED;
-
   return (
     <>
       {/* interface showing the ai and the user */}
@@ -169,9 +179,9 @@ function AgentComponent({
                 "transition-opacity duration-500 opacity-0",
                 "animate-fadeIn, opacity-100"
               )}
-              key={latestMessage}
+              key={lastMessage}
             >
-              {latestMessage}
+              {lastMessage}
             </p>
           </div>
         </div>
@@ -189,7 +199,11 @@ function AgentComponent({
                 callStatus !== "CONNECTING" && "hidden"
               )}
             />
-            <span>{isCallInactiveOrFinished ? "CALL" : "...."}</span>
+             <span className="relative">
+              {callStatus === "INACTIVE" || callStatus === "FINISHED"
+                ? "Call"
+                : ". . ."}
+            </span>
           </button>
         ) : (
           <button className="btn-disconnect" onClick={handleDisconnect}>
@@ -199,6 +213,6 @@ function AgentComponent({
       </div>
     </>
   );
-}
+};
 
 export default AgentComponent;

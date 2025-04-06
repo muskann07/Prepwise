@@ -115,3 +115,9 @@ export async function isAuthenticated() {
   return !!user;
 }
 
+// Sign out user by clearing the session cookie
+export async function signOut() {
+  const cookieStore = await cookies();
+
+  cookieStore.delete("session");
+}

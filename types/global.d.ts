@@ -60,15 +60,15 @@ declare global {
   }
 
   interface AgentComponentProps {
-    userName?: string ;
-    userId?: string ;
+    userName: string | undefined;
+    userId?: string | undefined;
     interviewId?: string;
     type: "generate" | "interview";
     feedbackId?: string;
     questions?: string[];
   }
 
-  interface SavedMesasge {
+  interface SavedMessage {
     role: "user" | "system" | "assistant";
     content: string;
   }
@@ -84,8 +84,8 @@ declare global {
   }
 
   interface CreateFeedbackParams {
-    interviewId?: string;
-    userId?: string;
+    interviewId: string;
+    userId: string;
     transcript: { role: string; content: string }[];
     feedbackId?: string;
   }
@@ -103,8 +103,6 @@ declare global {
     techstack: string[];
     amount: number;
   }
-
-
 }
 
 export {};
