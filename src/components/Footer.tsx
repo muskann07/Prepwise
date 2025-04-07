@@ -10,7 +10,7 @@ const Footer = () => {
         {/* Branding */}
         <div>
           <h2 className="text-2xl font-bold mb-2">NexPrep</h2>
-          <p className="text-sm text-gray-400">
+          <p className="text-gray-400">
             Your AI-powered companion for smart and structured online interviews.
           </p>
         </div>
@@ -18,10 +18,10 @@ const Footer = () => {
         {/* Navigation */}
         <div>
           <h3 className="text-lg font-semibold mb-3 ">Quick Links</h3>
-          <ul className="space-y-2 text-sm text-gray-300 list-none">
+          <ul className="space-y-2 text-gray-300 list-none">
             <li><Link href="/" className="hover:text-white">Home</Link></li>
             <li><Link href="/about" className="hover:text-white">About</Link></li>
-            <li><Link href="/interviews" className="hover:text-white">Interviews</Link></li>
+            <li><Link href="/interview" className="hover:text-white">Interview</Link></li>
             <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
           </ul>
         </div>
@@ -30,9 +30,9 @@ const Footer = () => {
         <div>
           <h3 className="text-lg font-semibold mb-3">Contact</h3>
           <div className=" flex gap-2 flex-col">
-          <p className="text-sm text-gray-400">Email: support@nexprep.com</p>
-          <p className="text-sm text-gray-400">Phone: +977 98xxxxxxxx</p>
-          <p className="text-sm text-gray-400">Location: Kathmandu, Nepal</p>
+          <p className=" text-gray-300">Email: support@nexprep.com</p>
+          <p className=" text-gray-300">Phone: +977 98xxxxxxxx</p>
+          <p className=" text-gray-300">Location: Kathmandu, Nepal</p>
           </div>
         </div>
 

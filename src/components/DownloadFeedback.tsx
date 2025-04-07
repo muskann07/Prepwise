@@ -77,7 +77,7 @@ const DownloadFeedbackButton: React.FC<DownloadFeedbackButtonProps> = ({ intervi
   
 
   return (
-    <Button onClick={downloadFeedbackAsPDF} className="bg-blue-600 hover:bg-blue-700 text-white">
+    <Button onClick={downloadFeedbackAsPDF} className="bg-blue-600 cursor-pointer hover:bg-blue-700 text-white">
       Download Feedback (PDF)
     </Button>
   );

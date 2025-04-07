@@ -96,7 +96,7 @@ async function Page({ params }: RouteParams) {
 
       {/* Footer Buttons */}
       <div className="flex flex-col sm:flex-row justify-center gap-6 pt-6">
-        <Button className=" text-gray-800" asChild>
+        <Button  asChild>
           <Link href={"/"}>Return Home</Link>
         </Button>
         <DownloadFeedbackButton interviewId={id} feedbackData={feedback} />

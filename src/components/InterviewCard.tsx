@@ -6,6 +6,7 @@ import { Button } from "./ui/button";
 import Link from "next/link";
 import DisplayTechIcons from "./DisplayTechIcons";
 import { getFeedbackByInterviewId } from "@/lib/actions/general.actions";
+import { getCurrentUser } from "@/lib/actions/auth.action";
 
 const InterviewCard = async function ({
   id,
@@ -21,6 +22,10 @@ const InterviewCard = async function ({
       : null;
 
   const normalizedType = /mix/gi.test(type) ? "Mixed" : type;
+
+  const user = await getCurrentUser();
+
+  const isUserInterview = user?.id === userId;
 
   const formattedDate = dayjs(
     feedback?.createdAt || createdAt || Date.now()
@@ -65,16 +70,16 @@ const InterviewCard = async function ({
           <DisplayTechIcons techStack={techstack} />
           <Button
             className={` text-white ${
-              feedback ? "bg-green-500" : "bg-blue-500"
+              (isUserInterview && feedback) ? "bg-green-500" : "bg-blue-500"
             }`}
             asChild
           >
             <Link
               href={
-                feedback ? `/interview//${id}/feedback` : `/interview/${id}`
+              ( isUserInterview && feedback) ? `/interview//${id}/feedback` : `/interview/${id}`
               }
             >
-              {feedback ? "Check feedback" : "View Interview"}
+              {(isUserInterview && feedback) ? "Check feedback" : "View Interview"}
             </Link>
           </Button>
         </div>
