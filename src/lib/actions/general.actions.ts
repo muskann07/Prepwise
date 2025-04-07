@@ -1,6 +1,6 @@
 import { db } from "../../../firebase/admin";
 import { generateObject } from "ai";
-import {google} from "@ai-sdk/google"
+import { google } from "@ai-sdk/google";
 import { feedbackSchema } from "../../../constants";
 
 export async function getInterviewByUserId(
@@ -22,6 +22,23 @@ export async function getInterviewByUserId(
   } catch (error) {
     console.log("Error in fetching interviews", error);
     return null;
+  }
+}
+
+export async function deleteInterviewRecord(id: string) {
+  try {
+    const res = await db.collection("interviews").doc(id).delete();
+    if (!res) throw new Error("Error in deleting interview");
+    return {
+      success: true,
+      message: "Interview deleted successfully",
+    };
+  } catch (error) {
+    console.log("Error in deleting interview", error);
+    return {
+      success: false,
+      message: "Error in deleting interview",
+    };
   }
 }
 

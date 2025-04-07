@@ -7,6 +7,7 @@ import Link from "next/link";
 import DisplayTechIcons from "./DisplayTechIcons";
 import { getFeedbackByInterviewId } from "@/lib/actions/general.actions";
 import { getCurrentUser } from "@/lib/actions/auth.action";
+import DeleteInterviewBtn from "./DeleteInterviewBtn";
 
 const InterviewCard = async function ({
   id,
@@ -30,6 +31,8 @@ const InterviewCard = async function ({
   const formattedDate = dayjs(
     feedback?.createdAt || createdAt || Date.now()
   ).format("MMM D, YYYY");
+
+  
 
   return (
     <div className="card-border w-[360px] max-sm:w-full min-h-96 text-white">
@@ -68,18 +71,26 @@ const InterviewCard = async function ({
         </div>
         <div className="flex flex-row justify-between">
           <DisplayTechIcons techStack={techstack} />
+
+          {isUserInterview && (
+            <DeleteInterviewBtn id={id} />
+          )}
           <Button
             className={` text-white ${
-              (isUserInterview && feedback) ? "bg-green-500" : "bg-blue-500"
+              isUserInterview && feedback ? "bg-green-500 hover:bg-green-600" : "bg-blue-500 hover:bg-blue-600"
             }`}
             asChild
           >
             <Link
               href={
-              ( isUserInterview && feedback) ? `/interview//${id}/feedback` : `/interview/${id}`
+                isUserInterview && feedback
+                  ? `/interview//${id}/feedback`
+                  : `/interview/${id}`
               }
             >
-              {(isUserInterview && feedback) ? "Check feedback" : "View Interview"}
+              {isUserInterview && feedback
+                ? "Feedback"
+                : "Interview"}
             </Link>
           </Button>
         </div>
