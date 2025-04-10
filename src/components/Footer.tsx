@@ -32,7 +32,7 @@ const Footer = () => {
           <div className=" flex gap-2 flex-col">
           <p className=" text-gray-300">Email: support@nexprep.com</p>
           <p className=" text-gray-300">Phone: +977 98xxxxxxxx</p>
-          <p className=" text-gray-300">Location: Kathmandu, Nepal</p>
+          <p className=" text-gray-300">Location: Delhi, India</p>
           </div>
         </div>
 
@@ -50,7 +50,7 @@ const Footer = () => {
 
       {/* Bottom */}
       <div className="mt-10 border-t border-gray-700 pt-6 text-center text-sm text-gray-500">
-        © {new Date().getFullYear()} NexPrep. All rights reserved.
+        © {new Date().getFullYear()} PrepWise. All rights reserved.
       </div>
     </footer>
   );

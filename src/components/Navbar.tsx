@@ -67,7 +67,7 @@ function Navbar({ user }: { user: User }) {
         <Link href="/" className="flex items-center gap-2">
           <Image src="/logo.svg" width={38} height={32} alt="Logo" />
           <h2 className="text-xl font-semibold text-white">
-            Nex<span className="text-blue-800">Prep</span>
+            Prep<span className="text-blue-800">Wise</span>
           </h2>
         </Link>
 
